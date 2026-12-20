@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Outfit:wght@300..800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  /* Calm paper palette: warm off-white, deep ink, one deep-teal accent,
+     muted sage / sand / terracotta / slate supporting tones. Flat color;
+     gradients, where kept, are barely-there tonal shifts in one hue. */
+  --bg: #f6f3ec;
+  --surface: #fffefa;
+  --surface2: #efe9dd;
+  --text: #22302d;
+  --dim: #5f6d66;
+  --border: #e2dacb;
+  --accent: #17685c;
+  --on-accent: #ffffff;
+  --coral: #a85a3a;
+  --teal: #2f7a6c;
+  --amber: #8f6b1f;
+  --pink: #a85d72;
+  --tone-blue: #466a80;
+  --tone-rose: #9c5468;
+  --tone-gold: #9a6a24;
+  --tone-slate: #68788f;
+  --scene-a: #e6ebe2;
+  --scene-b: #ecefe5;
+  --radius: 22px;
+  --eyebrow: #7a857e;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+.planner[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161a19;
+  --surface: #202624;
+  --surface2: #2a312e;
+  --text: #ecefe9;
+  --dim: #a8b3ac;
+  --border: #353d39;
+  --accent: #7fc4b4;
+  --on-accent: #10231f;
+  --coral: #d99a7c;
+  --teal: #7fc4b4;
+  --amber: #d3ae6a;
+  --pink: #d29aab;
+  --tone-blue: #9db8c6;
+  --tone-rose: #d29aab;
+  --tone-gold: #d3ae6a;
+  --tone-slate: #a9b6c6;
+  --scene-a: #232b28;
+  --scene-b: #272f2b;
+}
+
+body { font-family: var(--font-body); }
+.font-display { font-family: var(--font-display); }
+
+/* No blanket min-height on buttons: it stretched small round controls
+   (checkboxes, chips) into tall ovals. Primary buttons carry their own
+   min-h-10 via btnCls/ghostBtn in ui.tsx. */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+.planner svg { max-width: 100%; }
+
+/* Keep form text at 16px on phones so iOS Safari doesn't auto-zoom on focus. */
+@media (max-width: 767px) {
+  .planner input, .planner select, .planner textarea { font-size: 16px; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
+@keyframes grow-flower {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes jar-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.anim-pop { animation: pop-in .45s cubic-bezier(.22,1.2,.36,1) both; }
+.anim-floaty { animation: floaty 5s ease-in-out infinite; }
+.star { animation: twinkle 2.6s ease-in-out infinite; }
+.flower-grow { transform-origin: bottom center; animation: grow-flower .8s cubic-bezier(.22,1.4,.36,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop, .anim-floaty, .star, .flower-grow { animation: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+input[type="range"] { accent-color: var(--accent); }
+
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: var(--eyebrow); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.anim-sheet { animation: sheet-in .35s cubic-bezier(.22,1,.36,1) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.anim-toast { animation: toast-in .35s ease both; }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+.anim-drawer { animation: drawer-in .35s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .anim-sheet, .anim-toast, .anim-drawer { animation: none; } }
